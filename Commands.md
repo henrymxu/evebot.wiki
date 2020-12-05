@@ -25,12 +25,12 @@ Commands are implemented by extending the base [Command](https://github.com/henr
 Commands that require bot voice or user voice should extend the [VoiceCommand](#VoiceCommands) class instead for handling of `VoiceConnection` situations.
 
 The following are a list of features that are automatically done for you by the command architecture on runtime:
-* Registration of the command on startup (so long as the path that the new Command class lies in the current registry path)
+* Registration of the command on startup
 * Execution of the command with `context`, argument values, executing user, and message source (e.g text message)
 * Description of command details using the `help` command.  This includes command description, arguments, argument descriptions, examples, etc.
 * Validation of executing users `permissions` and `privileges` (see [Privileges]() for details) 
 * Throttling (optional) of the command if user has executed too many times within a set time span
-* Validation of argument values through the `validate` function field optional for any argument
+* Validation of argument values and types
 * Validation that arguments labelled as required are available
 * Execution of the optionally implemented `preExecute` method (along with the optionally implemented preExecuteFailed` method if the promise is rejected)
 * Ability to be aliased through the `alias` command
