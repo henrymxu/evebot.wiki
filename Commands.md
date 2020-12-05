@@ -1,6 +1,5 @@
 # Commands Architecture
 
-E.V.E Bot registers commands on initial runtime.  Once a command is declared, there is no need to explicitly register them anywhere.
 This Wiki Page details the process of how a command is registered, parsed, and dispatched.  It also details how a developer should go about implementing a new command.
 
 ### TL;DRs
