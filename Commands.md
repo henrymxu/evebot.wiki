@@ -6,7 +6,7 @@ This Wiki Page details the process of how a command is registered, parsed, and d
 ### TL;DRs
 
 #### Commands
-Creating a new command requires extending the [Command](https://github.com/henrymxu/evebot/blob/main/src/commands/Command.ts) class.  Once the command has been implemented, it should ideally be able to function without having to modify any other code.  When a developer is implementing a command, they should only have to deal with implementing the feature of the command (e.g playing music, clipping a user), and not dealing with help methods, validation of arguments, etc.
+Creating a new command requires extending the [Command](https://github.com/henrymxu/evebot/blob/main/src/commands/Command.ts) class.  When a developer is implementing a command, they should only have to deal with implementing the feature of the command (e.g playing music, clipping a user), and not dealing with help methods, validation of arguments, etc.  Once the command has been implemented, it should ideally be able to function without having to modify any other code.  
 
 #### VoiceCommands
 Developers can indicate whether or not they want to have the bot joining the channel or moving from channel to channel based on the executing command.  They can also indicate whether or not users who are not in a voice channel are allowed to execute the command
@@ -21,7 +21,7 @@ The dispatcher handles everything from when a user wishes to start a command (e.
 The parser handles the parsing and validation of the command message.
 
 ## Commands
-Commands are implemented by extending the base [Command](https://github.com/henrymxu/evebot/blob/main/src/commands/Command.ts) class.  Examples of commands can be found in the various folders inside the [commands](https://github.com/henrymxu/evebot/blob/main/src/commands/Command.ts) package.
+Commands are implemented by extending the base [Command](https://github.com/henrymxu/evebot/blob/main/src/commands/Command.ts) class.
 
 Commands that require bot voice or user voice should extend the [VoiceCommand](#VoiceCommands) class instead for handling of `VoiceConnection` situations.
 
@@ -35,6 +35,7 @@ The following are a list of features that are automatically done for you by the 
 * Validation that arguments labelled as required are available
 * Execution of the optionally implemented `preExecute` method (along with the optionally implemented preExecuteFailed` method if the promise is rejected)
 * Ability to be aliased through the `alias` command
+* Ability to have a macro created through the `macro` command
 
 ### VoiceCommands
 [VoiceCommands](https://github.com/henrymxu/evebot/blob/main/src/voice/VoiceCommand.ts) are an extension of the Command class.  The VoiceCommand class simply implements a set of checks required during the `preExecute` stage.  A VoiceCommand can require that a certain state be fulfilled before the command is executed in order to prevent unnecessary or undesired joining/leaving/movement of the bot to/from/among VoiceChannels.
