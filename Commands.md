@@ -6,10 +6,10 @@ This Wiki Page details the process of how a command is registered, parsed, and d
 ### TL;DRs
 
 #### Commands
-Creating a new command requires extending the [Command](https://github.com/henrymxu/evebot/blob/main/src/commands/Command.ts) class.  When a developer is implementing a command, they should only have to deal with implementing the feature of the command (e.g playing music, clipping a user), and not dealing with help methods, validation of arguments, etc.  Once the command has been implemented, it should ideally be able to function without having to modify any other code.  
+When a developer is implementing a command, they should only have to deal with implementing the feature of the command, and not dealing with help methods, validation of arguments, etc.  Once the command has been implemented, it should ideally be able to function without having to modify any other code.  
 
 #### VoiceCommands
-Developers can indicate whether or not they want to have the bot joining the channel or moving from channel to channel based on the executing command.  They can also indicate whether or not users who are not in a voice channel are allowed to execute the command
+When developers are implementing a command that requires receiving user voice / sending bot voice they need some more context than a regular command.  Developers can indicate whether or not they want to have the bot joining the channel or moving from channel to channel based on the executing command.  They can also indicate whether or not users who are not in a voice channel are allowed to execute the command
 
 #### Registry
 The registry registers all the commands during runtime on startup.  It holds a reference to all command keywords and their matching commands.  It also resolves aliased command keywords to their hardcoded keyword.  
