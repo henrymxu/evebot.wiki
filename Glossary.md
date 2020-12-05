@@ -1,5 +1,3 @@
-# Glossary
-
 ## Discord Terms
 This section is for Discord bot development terminology.
 
