@@ -1,6 +1,7 @@
 # Commands Architecture
 
 E.V.E Bot registers commands on initial runtime.  Once a command is declared, there is no need to explicitly register them anywhere.
+This Wiki Page details the process of how a command is registered, parsed, and dispatched.  It also details how a developer should go about implementing a new command.
 
 ## Commands
 Commands are implemented by extending the base [Command](https://github.com/henrymxu/evebot/blob/main/src/commands/Command.ts) class.  Examples of commands can be found in the various folders inside the [commands](https://github.com/henrymxu/evebot/blob/main/src/commands/Command.ts) package.
@@ -45,8 +46,15 @@ Developers can indicate whether or not they want to have the bot joining the cha
 
 ## Registry
 
-
+#### Registry TL;DR
+The registry registers all the commands during runtime on startup.  It holds a reference to all command keywords and their matching commands.  It also resolves aliased command keywords to their hardcoded keyword.  
 
 ## Dispatcher
 
+#### Dispatcher TL;DR
+The dispatcher handles everything from when a user wishes to start a command (e.g sending a message), to parsing the message for the keyword and arguments, checking permissions / privileges of the user, running the pre execution of the command, and finally executing the command.
+
 ## Parser
+
+#### Parser TL;DR
+The parser handles the parsing and validation of the command message.
