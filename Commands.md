@@ -2,19 +2,24 @@ This Wiki Page details the process of how a command is registered, parsed, and d
 
 ### TL;DRs
 
-#### [Commands](#commands)
+[Commands](#commands)
+
 When a developer is implementing a command, they should only have to deal with implementing the feature of the command, and not dealing with help methods, validation of arguments, etc.  Once the command has been implemented, it should ideally be able to function without having to modify any other code.  
 
-#### [VoiceCommands](#voiceCommands)
+[VoiceCommands](#voiceCommands)
+
 When developers are implementing a command that requires receiving user voice / sending bot voice they need some more context than a regular command.  Developers can indicate whether or not they want to have the bot joining the channel or moving from channel to channel based on the executing command.  They can also indicate whether or not users who are not in a voice channel are allowed to execute the command
 
-#### [Registry](#registry)
+[Registry](#registry)
+
 The registry registers all the commands during runtime on startup.  It holds a reference to all command keywords and their matching commands.  It also resolves aliased command keywords to their hardcoded keyword.  
 
-#### [Dispatcher](#dispatcher)
+[Dispatcher](#dispatcher)
+
 The dispatcher handles everything from when a user wishes to start a command (e.g sending a message), to parsing the message for the keyword and arguments, checking permissions / privileges of the user, running the pre execution of the command, and finally executing the command.
 
-#### [Parser](#parser)
+[Parser](#parser)
+
 The parser handles the parsing and validation of the command message.
 
 ## Commands
