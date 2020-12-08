@@ -2,9 +2,9 @@ This Wiki Page details the how the configuration of the bot on the guild and glo
 
 ### TL;DRs
 
-[Global](#global-configurations)
+[Global Configurations](#global-configurations)
 
-[Guild](#guild-configurations)
+[Guild Configurations](#guild-configurations)
 
 ## Global Configurations
 
