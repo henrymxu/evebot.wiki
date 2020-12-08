@@ -16,9 +16,9 @@ Speech recognition is done through the cloud.  Various providers can be used.
 
 [Voice Command Flow](#voice-command-flow)
 
-Voice commands are started by saying the hotword.  After the hotword is said, the user has a set time to complete the command.  After the set time, the audio stream is sent to a speech recognizer, after that, the string is treated as a normal messaged command.
+Voice commands are started by saying the hotword.  After the hotword is said, the user has a set time to complete the command.  After the set time, the audio stream is sent to a speech-to-text engine, after that, the text is treated as a normal messaged command.
 
-### Discord Audio Streams
+## Discord Audio Streams
 Discord uses the Opus Codec for audio.  The [DiscordJS library](https://discordjs.guide/voice/receiving-audio.html) can provide user audio streams as Opus, or alternatively decoded as PCM.  The PCM stream has the following specifications: 
 
 - Signed
@@ -29,12 +29,18 @@ Discord uses the Opus Codec for audio.  The [DiscordJS library](https://discordj
 
 This specifications are important when passing the audio to the Hotword Detection and Speech Recognition engines.
 
-### Hotword Detection
+## Hotword Detection
 E.V.E supports local hotword detection through 2 external libraries: 
 
-- [Snowboy]()
-- [Porcupine]()
+- [Porcupine](https://github.com/Picovoice/porcupine)
+- [Snowboy](https://github.com/Kitt-AI/snowboy)
 
-### Speech Recognition
+### Porcupine
+Porcupine is has a [list](https://github.com/Picovoice/porcupine/tree/master/resources/keyword_files/wasm) of hotwords that can be used for free on NodeJS, custom hotwords require an enterprise license.
 
-### Voice Command Flow
+### Snowboy
+Snowboy is set to be deprecated on Dec 31st 2020.
+
+## Speech Recognition
+
+## Voice Command Flow
