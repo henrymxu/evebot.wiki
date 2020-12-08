@@ -8,7 +8,7 @@ When a developer is implementing a command, they should only have to deal with i
 
 [VoiceCommands](#voiceCommands)
 
-When developers are implementing a command that requires receiving user voice / sending bot voice they need some more context than a regular command.  Developers can indicate whether or not they want to have the bot joining the channel or moving from channel to channel based on the executing command.  They can also indicate whether or not users who are not in a voice channel are allowed to execute the command
+When developers are implementing a command that requires receiving user voice / sending bot voice they need some more context than a regular command.  Developers can indicate whether or not they want to have the bot joining the channel or moving from channel to channel based on the executing command.  They can also indicate whether or not users who are not in a voice channel are allowed to execute the command.
 
 [Registry](#registry)
 
