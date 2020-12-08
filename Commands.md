@@ -60,7 +60,34 @@ Thus, if the command requests that the bot not join the correct voice channel if
 
 ## Registry
 
+The [Registry](https://github.com/henrymxu/evebot/blob/main/src/commands/Registry.ts) handles the registration of commands on startup.  This is done by recursively requiring all modules of the provided path and storing them into memory.  Modules are validated to ensure they are commands by verifying the object type.  The register assumes that the modules export the command by default (i.e `export default class ExampleCommand`).  The register will also validate certain things about the command.  These checks include:
+* Ensuring no two commands share the same keyword
+* Ensuring keyword is lowercase (to ensure case-insensitivity)
+* Ensuring all argument flags are unique
+* Ensuring required values do not have a default value
+* and more
+
 ## Dispatcher
 
+The [Dispatcher](https://github.com/henrymxu/evebot/blob/main/src/commands/Dispatcher.ts) handles the dispatch of commands.  It is important to note that the dispatcher only handles voice commands after they have been converted into a command string.  The dispatch handles the following:
+* Listening to messages to channels
+* Reducing the keyword if it is an alias or macro
+* Checking privileges / permissions of executing user
+* Checking throttle status of executing user
+* Pre execution of command and subsequent error handling
+* Execution of command
+
+The dispatcher is the central routine that handles the execution of commands, and it will call on the parser and registry for handling of the parsing and retrieval of commands.
+
 ## Parser
+
+The [Parser](https://github.com/henrymxu/evebot/blob/main/src/commands/Parser.ts) handles the parsing of the command string.  This includes:
+* Parsing the keyword using the command prefix
+* Parsing the arguments
+* Validating that required arguments are present
+* Validating argument values and types
+* Processing arguments into pre-determined types (if required) (i.e User)
+* Validating file attachments
+
+The parser returns the arguments as a map relating the argument name (not the argument flag) to the argument value.  
 
