@@ -42,7 +42,9 @@ The following are a list of features that are automatically done for you by the 
 * Ability to have a macro created through the `macro` command
 
 The structure of the command execution is based on the assumption that a command will do the following:
-1. Receive some arguments
+1. Receive a keyword and some arguments
+2. Do something with the provided arguments
+3. Reply with an acknowledgement or message with the status of the execution
 
 ### VoiceCommands
 [VoiceCommands](https://github.com/henrymxu/evebot/blob/main/src/voice/VoiceCommand.ts) are an extension of the Command class.  The VoiceCommand class simply implements a set of checks required during the `preExecute` stage.  A VoiceCommand can require that a certain state be fulfilled before the command is executed in order to prevent unnecessary or undesired joining/leaving/movement of the bot to/from/among VoiceChannels.
