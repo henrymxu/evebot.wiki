@@ -4,11 +4,11 @@ This Wiki Page details the different algorithms and processing techniques used t
 
 [Discord Audio](#discord-audio)
 
-Discord provides audio through a [NodeJS stream](https://nodejs.org/api/stream.html#stream_stream).  Streams are created per user.  Audio data is only passed through the stream when the user is speaking, so no silence is included in the stream.
+Discord provides audio through a [NodeJS stream](https://nodejs.org/api/stream.html#stream_stream).  Streams are created per user and not per channel.  Audio data is only passed through the stream when the user is speaking, so no silence is included in the stream.
 
 [Merging](#merging)
 
-Merging multiple Discord Audio Streams so that they are synchronized with time requires insertion of silence.  Once they have the right amount of silence inserted, they can be mixed normally.
+Merging multiple Discord Audio Streams so that they are synchronized with time requires careful insertion of silence packets.  Once they have the right amount of silence inserted, they can be mixed normally.
 
 [Downsampling](#downsampling)
 
