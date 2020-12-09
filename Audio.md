@@ -14,7 +14,7 @@ Merging multiple Discord Audio Streams so that they are synchronized with time r
 
 Downsampling is done using a [FIR filter](https://dsp.stackexchange.com/questions/37450/understanding-audio-downsampling-code-javascript-and-adapting-to-a-different-r/37475#37475).
 
-[Audio Channels Conversion](#stereo-mono-conversion)
+[Stereo Mono Conversion](#stereo-mono-conversion)
 
 Audio conversion is done by taking the averages of the two channels in order to create 1 channel.
 
