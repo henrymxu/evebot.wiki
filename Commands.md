@@ -35,9 +35,14 @@ The following are a list of features that are automatically done for you by the 
 * Throttling (optional) of the command if user has executed too many times within a set time span
 * Validation of argument values and types
 * Validation that arguments labelled as required are available
-* Execution of the optionally implemented `preExecute` method (along with the optionally implemented preExecuteFailed` method if the promise is rejected)
+* Execution of the optionally implemented `preExecute` method
+* Handling of thrown errors during command execution
+* Acknowledgement of command via returned promise from execution
 * Ability to be aliased through the `alias` command
 * Ability to have a macro created through the `macro` command
+
+The structure of the command execution is based on the assumption that a command will do the following:
+1. Receive some arguments
 
 ### VoiceCommands
 [VoiceCommands](https://github.com/henrymxu/evebot/blob/main/src/voice/VoiceCommand.ts) are an extension of the Command class.  The VoiceCommand class simply implements a set of checks required during the `preExecute` stage.  A VoiceCommand can require that a certain state be fulfilled before the command is executed in order to prevent unnecessary or undesired joining/leaving/movement of the bot to/from/among VoiceChannels.
