@@ -1,4 +1,4 @@
-This wiki page describes how E.V.E handles voice connections and receiving voice!
+This Wiki page describes how E.V.E handles voice connections and receiving voice!
 
 ### TL;DRs
 
