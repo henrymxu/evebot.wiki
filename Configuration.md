@@ -1,4 +1,4 @@
-This Wiki Page details the how the configuration of the bot on the guild and global level.
+This Wiki page details the how the configuration of the bot on the guild and global level.
 
 ### TL;DRs
 
