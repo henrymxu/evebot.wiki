@@ -1,4 +1,4 @@
-This Wiki Page details the process of how a command is registered, parsed, and dispatched.  It also details how a developer should go about implementing a new command.
+This Wiki page details the process of how a command is registered, parsed, and dispatched.  It also details how a developer should go about implementing a new command.
 
 ### TL;DRs
 
