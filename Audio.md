@@ -1,4 +1,4 @@
-This Wiki Page details the different algorithms and processing techniques used to move audio throughout the system.
+This Wiki page details the different algorithms and processing techniques used to move audio throughout the system.  This page only describes the implementation of the algorithms, for the usage check out the [Voice](https://github.com/henrymxu/evebot/wiki/Voice) page.
 
 ### TL;DRs
 
