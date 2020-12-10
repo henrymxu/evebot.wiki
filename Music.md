@@ -1,4 +1,4 @@
-This Wiki Page details the process of how music / lyrics / radios are retrieved.
+This Wiki page details the process of how music / lyrics / radios are retrieved.
 
 ### TL;DRs
 
