@@ -1,4 +1,4 @@
-This Wiki Page details the process of how music is retrieved, played, and interrupted.
+This Wiki Page details the process of how music / lyrics / radios are retrieved.
 
 ### TL;DRs
 
@@ -10,10 +10,6 @@ The final audio for music is currently only retrieved from YouTube via [ytdl](ht
 
 Radios are created using various metadata in order to generate dynamic playlists.
 
-[Interrupts](#interrupts)
-
-An interrupt queue is used to interrupt music to play things such as hotword acknowledgment chimes and TTS messages.
-
 ## Retrieving Music
 
 ### YouTube
@@ -22,4 +18,3 @@ An interrupt queue is used to interrupt music to play things such as hotword ack
 
 ## Creating Radios
 
-## Interrupts
