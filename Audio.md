@@ -28,6 +28,26 @@ In order to receive Audio from other users in the Voice Channel, you must send s
 Discord audio is retrieved per user and not per channel.  This has its benefits and drawbacks.  The benefit being that each user is isolated by default, allowing voice commands to be uninterrupted and the ability to create clips / recites of a single user.  The drawback being that in order to create a clip of the entire channel, each user's audio stream must be merged together.  Merging streams would usually be simple, but in the case of Discord, since silence packets are not sent through the stream, audio streams desynchronized with time. This means that when the user streams are merged together, the merged stream is also not synchronized correctly.  The solution to this issue is discussed in the [merging](#merging) section.
 
 ## Merging
+Streams must be preprocessed to have silence inserted before they can be merged.
+
+### Silence Insertion
+
+### Mixing
+Mixing streams together is as simple as adding the values of the stream together.  The following is the code that accomplishes this:
+
+```
+for (let i = 0; i < result.length; i += 2) {
+    let value = 0
+    buffers.forEach((buffer: Buffer) => {
+        value += buffer.readInt16LE(i)
+    })
+    value = Math.max(SIGNED_16_BIT_MIN, value)
+    value = Math.min(SIGNED_16_BIT_MAX, value)
+    result.writeInt16LE(value, i)
+}
+```
+
+This piece of code assumes that each `buffer` is the same length.  It is important to saturate the summed value to the 16 bit max and 16 bit mins, as having a value that is too large / small will cause the writing of the 16 bit signed integer to fail ([documentation](https://nodejs.org/api/buffer.html#buffer_buf_writeint16le_value_offset)).
 
 ## Downsampling
 
