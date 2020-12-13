@@ -46,21 +46,23 @@ The structure of the command execution is based on the assumption that a command
 2. Do something with the provided arguments
 3. Reply with an acknowledgement or message with the status of the execution
 
+If an error occurs while executing the command (i.e no songs found for a search, etc.), a `CommandExecutionError` should be thrown.  The `CommandExecutionError` has an optional message and / or emoji for acknowledgement purposes.
+
 ### VoiceCommands
-[VoiceCommands](https://github.com/henrymxu/evebot/blob/main/src/voice/VoiceCommand.ts) are an extension of the Command class.  The VoiceCommand class simply implements a set of checks required during the `preExecute` stage.  A VoiceCommand can require that a certain state be fulfilled before the command is executed in order to prevent unnecessary or undesired joining/leaving/movement of the bot to/from/among VoiceChannels.
+[VoiceCommands](https://github.com/henrymxu/evebot/blob/main/src/voice/VoiceCommand.ts) are an extension of the `Command` class.  The `VoiceCommand` class simply implements a set of checks required during the `preExecute` stage.  A `VoiceCommand` can require that a certain state be fulfilled before the command is executed in order to prevent unnecessary or undesired joining/leaving/movement of the bot to/from/among VoiceChannels.
 
 These states are implemented as abstract method that return a boolean:
-* botMustBeInTheSameVoiceChannel
+* `botMustBeInTheSameVoiceChannel`
 > The bot must be in the same voice channel as the user
-* botMustAlreadyBeInVoiceChannel
+* `botMustAlreadyBeInVoiceChannel`
 > The bot must have already been in a voice channel
-* userMustBeInVoiceChannel
+* `userMustBeInVoiceChannel`
 > The user must be in a voice channel
 
 Before the command is executed, all these checks will be done, if they all pass, the bot will then prepare to join / move to the correct voice channel in order to execute the command.
 
 To determine if a bot will join a channel to execute a command, it will check the following protected method:
-* botShouldNotJoinVoiceChannelIfNotReady
+* `botShouldNotJoinVoiceChannelIfNotReady`
 > Returns false by default (i.e will join channel) 
 
 Thus, if the command requests that the bot not join the correct voice channel if it was not already, the executed command will reject the promise during the `preExecute` stage.  If the bot requests that the bot do join the voice channel, the executed command will be executed after the join voice channel promise is resolved.
