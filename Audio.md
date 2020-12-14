@@ -16,7 +16,7 @@ Downsampling is done using a [FIR filter](https://dsp.stackexchange.com/question
 
 [Stereo Mono Conversion](#stereo-mono-conversion)
 
-Audio conversion is done by taking the averages of the two channels in order to create 1 channel.
+Audio conversion is done by taking the averages of the two channels (left and right) in order to create one channel.
 
 ## Discord Audio
 For more details on the specifications of the audio provided by Discord, visit [this](https://github.com/henrymxu/evebot/wiki/Voice-Enabled-Features#discord-audio-streams) wiki page.  
