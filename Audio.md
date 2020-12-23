@@ -25,12 +25,26 @@ Discord Audio is retrieved from an unofficially supported API, but DiscordJS att
 
 In order to receive Audio from other users in the Voice Channel, you must send some packets first, this is why upon connecting to the channel, a [silent audio stream](https://github.com/henrymxu/evebot/blob/main/src/utils/SilentStreamUtils.ts) is created and played.  Although DiscordJS also has this built in, it seems to be unreliable and sometimes does not properly send the initial packets.
 
-Discord audio is retrieved per user and not per channel.  This has its benefits and drawbacks.  The benefit being that each user is isolated by default, allowing voice commands to be uninterrupted and the ability to create clips / recites of a single user.  The drawback being that in order to create a clip of the entire channel, each user's audio stream must be merged together.  Merging streams would usually be simple, but in the case of Discord, since silence packets are not sent through the stream, audio streams desynchronized with time. This means that when the user streams are merged together, the merged stream is also not synchronized correctly.  The solution to this issue is discussed in the [merging](#merging) section.
+Discord audio is retrieved per user and not per channel.  This has its benefits and drawbacks.  The benefit being that each user is isolated by default, allowing voice commands to be uninterrupted and the ability to create clips / recites of a single user.  The drawback being that in order to create a clip of the entire channel, each user's audio stream must be merged together.  
+
+Merging streams would usually be simple, but in the case of Discord, since silence packets are not sent through the stream, audio streams desynchronized with time. This means that when the user streams are merged together, the merged stream is also not synchronized correctly.  The solution to this issue is discussed in the [merging](#merging) section.
 
 ## Merging
 Streams must be preprocessed to have silence inserted before they can be merged.
 
 ### Silence Insertion
+Silence is inserted into the stream by essentially using a timer and adding the silence packets at the correct intervals.  Since Discord sends packets at an interval of `20ms` per second, this is the rate that the silence packets will be inserted.  Through experimental analysis, the size of each packet is `3840 bytes`.  Thus the insertion at intervals can be done with the following code:
+
+```
+this.silenceInsertionInterval = setInterval(() => {
+    const silenceChunk = Buffer.from(new Array(3840).fill(0));
+    this.streams.forEach(stream => {
+        stream.insertSilentChunk(silenceChunk);
+    });
+}, 20);
+```  
+
+It is important to not add these packets when there is audio coming through, so a debouncer is used to determine when silence has begun.  Once the debouncer has determined that no more audio packets are coming through, it will allow silence to be inserted. 
 
 ### Mixing
 Mixing streams together is as simple as adding the values of the stream together.  The following is the code that accomplishes this:
