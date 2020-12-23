@@ -61,7 +61,7 @@ for (let i = 0; i < result.length; i += 2) {
 }
 ```
 
-This piece of code assumes that each `buffer` is the same length.  It is important to saturate the summed value to the 16 bit max and 16 bit mins, as having a value that is too large / small will cause the writing of the 16 bit signed integer to fail ([documentation](https://nodejs.org/api/buffer.html#buffer_buf_writeint16le_value_offset)).
+This piece of code assumes that each `buffer` is the same length.  It is important to saturate the summed value to the `16 bit` max and `16 bit` mins, as having a value that is too large / small will cause the writing of the `16 bit` signed integer to fail ([documentation](https://nodejs.org/api/buffer.html#buffer_buf_writeint16le_value_offset)).
 
 ## Downsampling
 
