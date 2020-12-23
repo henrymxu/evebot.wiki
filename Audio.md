@@ -57,14 +57,14 @@ Stereo to mono conversion is done by simply averaging the values of the left and
 
 ```
 const newBuffer = Buffer.alloc(buffer.length / 2)
-    const HI = 1
-    const LO = 0
-    for (let i = 0; i < newBuffer.length / 2; ++i) {
-        const left = (buffer[i * 4 + HI] << 8) | (buffer[i * 4 + LO] & 0xff)
-        const right = (buffer[i * 4 + 2 + HI] << 8) | (buffer[i * 4 + 2 + LO] & 0xff)
-        const avg = (left + right) / 2
-        newBuffer[i * 2 + HI] = ((avg >> 8) & 0xff)
-        newBuffer[i * 2 + LO] = (avg & 0xff)
-    }
-    return newBuffer
+const HI = 1
+const LO = 0
+for (let i = 0; i < newBuffer.length / 2; ++i) {
+    const left = (buffer[i * 4 + HI] << 8) | (buffer[i * 4 + LO] & 0xff)
+    const right = (buffer[i * 4 + 2 + HI] << 8) | (buffer[i * 4 + 2 + LO] & 0xff)
+    const avg = (left + right) / 2
+    newBuffer[i * 2 + HI] = ((avg >> 8) & 0xff)
+    newBuffer[i * 2 + LO] = (avg & 0xff)
+}
+return newBuffer
 ```
