@@ -33,7 +33,7 @@ Merging streams would usually be simple, but in the case of Discord, since silen
 Streams must be preprocessed to have silence inserted before they can be merged.
 
 ### Silence Insertion
-Silence is inserted into the stream by essentially using a timer and adding the silence packets at the correct intervals.  Since Discord sends packets at an interval of `20ms` per second, this is the rate that the silence packets will be inserted.  Through experimental analysis, the size of each packet is `3840 bytes`.  Thus the insertion at intervals can be done with the following code:
+Silence is inserted into the stream by essentially using a timer and adding the silence packets at the correct intervals.  Since Discord sends packets at an interval of `20 ms` (`48000 kHz`), this is the rate that the silence packets will be inserted.  Through experimental analysis, the size of each packet is `3840 bytes`.  Thus the insertion at intervals can be done with the following code:
 
 ```
 this.silenceInsertionInterval = setInterval(() => {
